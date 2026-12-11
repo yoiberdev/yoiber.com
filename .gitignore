@@ -6,3 +6,4 @@ qa/salida/
 qa/ref/
 qa/node_modules/
 *.log
+.wrangler
