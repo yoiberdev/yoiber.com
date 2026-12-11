@@ -1,0 +1,19 @@
+# LO QUE HACÍA nginx.conf, EN CLOUDFLARE (11/12/2026). Las cabeceras de seguridad van en todo; la
+# CSP lleva el hash del script de cabecera de index.html (ver CLAUDE.md): si cambia, se cambia aquí.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-5+QwNFz0I0xqv5eV1EE+Am/Hge9uDuaetw44Lpf2a0A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://sismos.yoiber.dev https://doramas.yoiber.dev https://anime.yoiber.dev https://nazca.yoiber.dev https://ajolote.yoiber.dev https://graphql.anilist.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/404.html
+  X-Robots-Tag: noindex
+
+# La dirección de prueba (workers.dev) no se indexa: la buena es yoiber.com.
+https://:proyecto.:cuenta.workers.dev/*
+  X-Robots-Tag: noindex

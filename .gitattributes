@@ -1,0 +1,2 @@
+# Los guiones de shell, siempre con finales LF (Git para Windows los pasaba a CRLF).
+*.sh text eol=lf
