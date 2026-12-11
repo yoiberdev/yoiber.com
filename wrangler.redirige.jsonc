@@ -1,0 +1,12 @@
+// Los otros nombres del sitio, que solo redirigen a yoiber.com (herramientas/cloudflare/redirige.js).
+{
+  "name": "yoiber-com-redirige",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "main": "herramientas/cloudflare/redirige.js",
+  "routes": [
+    { "pattern": "www.yoiber.com", "custom_domain": true },
+    { "pattern": "yoiber.dev", "custom_domain": true },
+    { "pattern": "www.yoiber.dev", "custom_domain": true }
+  ]
+}

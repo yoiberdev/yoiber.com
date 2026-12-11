@@ -1,0 +1,15 @@
+// yoiber.com EN CLOUDFLARE (11/12/2026): el servidor (nginx en Docker) ya no existe. Un Worker solo
+// de ficheros estáticos; lo sube herramientas/publicar.sh, que construye y añade a dist las
+// cabeceras que ponía nginx.conf (herramientas/cloudflare/_headers).
+{
+  "name": "yoiber-com",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  // Cloudflare crea y mantiene el registro DNS y el certificado.
+  "routes": [{ "pattern": "yoiber.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    // Lo que no existe: el 404.html del sitio, con estado 404 (el `error_page 404` de nginx).
+    "not_found_handling": "404-page"
+  }
+}
