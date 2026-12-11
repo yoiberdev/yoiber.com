@@ -13,3 +13,7 @@
 
 /404.html
   X-Robots-Tag: noindex
+
+# La dirección de prueba (workers.dev) no se indexa: la buena es yoiber.com.
+https://:proyecto.:cuenta.workers.dev/*
+  X-Robots-Tag: noindex
